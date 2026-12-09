@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { activities, achievements, education, experience, nav, profile, projects, skills } from './data.js'
+
+const MoteParticles = lazy(() => import('./components/MoteParticles.jsx'))
 
 function Reveal({ as: Element = 'div', className = '', delay = 0, children, ...props }) {
   const [ref, setRef] = useState(null)
@@ -93,7 +95,7 @@ function Hero() {
           <div className="hero__actions"><a className="link-action link-action--dark" href="#projects">Explore selected work <Arrow /></a><a className="text-action" href={`mailto:${profile.email}`}>Start a conversation <Arrow diagonal /></a></div>
         </div>
         <aside className="hero__aside" aria-label="Portfolio notes">
-          <div className="hero-art" aria-hidden="true"><span className="hero-art__orbit hero-art__orbit--one" /><span className="hero-art__orbit hero-art__orbit--two" /><span className="hero-art__core">D</span><span className="hero-art__cross">+</span><span className="hero-art__label">FIELD NOTES<br />/ 001—026</span></div>
+          <div className="hero-art" aria-hidden="true"><Suspense fallback={<img className="hero-art__fallback" src="/particle-sculpture.png" alt="" />}><MoteParticles /></Suspense><span className="hero-art__label">A STUDY IN<br />MOTION / 001</span><span className="hero-art__cross">+</span></div>
           <p className="hero__aside-note">A practice of asking better questions, testing the edges, and making useful things.</p>
           <div className="hero__facts"><p><span>01 / STUDY</span><strong>{education.cgpa} CGPA</strong></p><p><span>02 / PRACTICE</span><strong>2 internships</strong></p><p><span>03 / COMMUNITY</span><strong>IEEE WIE · Ideathon finalist</strong></p></div>
         </aside>
@@ -145,9 +147,14 @@ function Experience() {
         <SectionIntro id="experience-title" number="02" eyebrow="HOW / IN PRACTICE" title="Work, in the real world." intro="Hands-on internships delivering real-world frontend and automation software." />
         <div className="experience-list">
           {experience.map((job, index) => <Reveal as="article" className="experience-entry" key={`${job.role}-${job.org}`} delay={index * 100}>
-            <div className="experience-entry__index">0{index + 1}<span>{job.period}</span></div>
-            <div className="experience-entry__main"><p className="eyebrow">{job.org} <span>/</span> {job.location}</p><h3>{job.role}</h3><ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul><div className="experience-entry__tools"><span>TOOLS</span>{job.tech.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
-            <p className="experience-entry__discipline">{job.badge}</p>
+            <details className="experience-card">
+              <summary className="experience-card__summary">
+                <span className="experience-entry__index">0{index + 1}<span>{job.period}</span></span>
+                <span className="experience-entry__heading"><span className="eyebrow">{job.org} / {job.location}</span><span className="experience-card__title">{job.role}</span><span className="experience-entry__discipline">{job.badge}</span></span>
+                <span className="experience-card__toggle" aria-hidden="true">+</span>
+              </summary>
+              <div className="experience-entry__main"><ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul><div className="experience-entry__tools"><span>TOOLS</span>{job.tech.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
+            </details>
           </Reveal>)}
         </div>
       </div>
