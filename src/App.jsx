@@ -93,13 +93,12 @@ function Hero() {
           <div className="hero__actions"><a className="link-action link-action--dark" href="#projects">Explore selected work <Arrow /></a><a className="text-action" href={`mailto:${profile.email}`}>Start a conversation <Arrow diagonal /></a></div>
         </div>
         <aside className="hero__aside" aria-label="Portfolio notes">
-          <div className="hero-art" aria-hidden="true"><div className="hero-art__monogram"><span>D</span></div><span className="hero-art__label">DHANYATHA<br />PERSONAL MARK</span><span className="hero-art__cross">+</span></div>
+          <div className="hero-art" aria-hidden="true"><div className="hero-art__monogram"><span>D</span></div><span className="hero-art__cross">+</span></div>
           <p className="hero__aside-note">A practice of asking better questions, testing the edges, and making useful things.</p>
           <div className="hero__facts"><p><span>01 / STUDY</span><strong>{education.cgpa} CGPA</strong></p><p><span>02 / PRACTICE</span><strong>2 internships</strong></p><p><span>03 / COMMUNITY</span><strong>IEEE WIE · Ideathon finalist</strong></p></div>
         </aside>
         <div className="hero__bottom"><span>CHENNAI, INDIA</span><a href="#about">Scroll to explore <span aria-hidden="true">↓</span></a><span>WHY → WHAT IF → HOW</span></div>
       </div>
-      <div className="hero__vertical-note" aria-hidden="true">A PORTFOLIO IN THREE ACTS</div>
     </section>
   )
 }
