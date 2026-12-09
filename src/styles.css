@@ -69,9 +69,6 @@ button { color: inherit; }
 .text-action .arrow-icon { width: 14px; }
 .hero__aside { position: relative; align-self: center; max-width: 320px; justify-self: end; padding-top: 16px; }
 .hero-art { position: relative; width: clamp(210px, 24vw, 335px); aspect-ratio: 1; margin: 0 auto 28px; }
-.hero-art__orbit { position: absolute; display: block; border: 1px solid rgba(217,237,255,.7); border-radius: 50%; inset: 8%; transform: rotate(-29deg) scaleY(.54); }
-.hero-art__orbit--two { inset: 8%; transform: rotate(39deg) scaleY(.54); border-color: rgba(217,237,255,.44); }
-.hero-art__core { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 94px; height: 94px; transform: translate(-50%,-50%); border-radius: 50%; color: var(--espresso); background: var(--terracotta); font: italic 3.5rem/.9 var(--serif); }
 .hero-art__cross { position: absolute; top: 7%; right: 10%; color: var(--terracotta); font: 400 2rem var(--mono); }
 .hero-art__label { position: absolute; left: 0; bottom: 11%; font: 500 .62rem/1.7 var(--mono); letter-spacing: .07em; }
 .hero__aside-note { max-width: 240px; margin: 0 0 22px auto; font: italic 1.18rem/1.35 var(--serif); text-align: right; }
@@ -281,7 +278,6 @@ button { color: inherit; }
   .link-action, .text-action { font-size: .7rem; }
   .hero__aside { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-self: stretch; max-width: none; padding-top: 10px; border-top: 1px solid rgba(217,237,255,.53); }
   .hero-art { grid-row: span 2; width: min(100%, 220px); margin: 0; align-self: center; }
-  .hero-art__core { width: 70px; height: 70px; font-size: 2.7rem; }
   .hero__aside-note { align-self: end; margin: 0; font-size: 1.05rem; text-align: left; }
   .hero__facts { grid-column: 2; }
   .hero__facts p { font-size: .65rem; }
@@ -347,11 +343,11 @@ button { color: inherit; }
   .site-footer__inner p { flex: 1; max-width: calc(100% - 50px); font-size: .59rem; }
   .site-footer__inner > div { flex-basis: 100%; justify-content: space-between; margin-left: 0; padding-top: 10px; border-top: 1px solid rgba(217,237,255,.18); }
 }
-/* A Mote-generated particle study and distinct surfaces for each piece of work. */
+/* A dimensional personal mark and distinct surfaces for each piece of work. */
 .hero__aside { max-width: 390px; width: 100%; }
-.hero-art { width: 100%; aspect-ratio: 1; background: var(--espresso); overflow: hidden; }
-.hero-art__canvas, .hero-art__fallback { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.hero-art__fallback { object-fit: contain; mix-blend-mode: screen; }
+.hero-art { display: grid; place-items: center; width: 100%; aspect-ratio: 1; background: var(--espresso); overflow: hidden; perspective: 700px; }
+.hero-art__monogram { display: grid; place-items: center; width: 72%; aspect-ratio: 1; border: 1px solid rgba(217,237,255,.3); border-radius: 50%; transform: rotate(-12deg); }
+.hero-art__monogram span { display: block; color: var(--terracotta); font: 400 clamp(9rem, 22vw, 16rem)/.8 var(--serif); transform: translate(-8px, -8px) rotateY(-18deg); text-shadow: 1px 1px 0 var(--cobalt), 2px 2px 0 var(--cobalt), 3px 3px 0 var(--cobalt), 4px 4px 0 var(--cobalt), 5px 5px 0 var(--cobalt), 6px 6px 0 var(--cobalt), 7px 7px 0 var(--cobalt), 8px 8px 0 var(--cobalt), 9px 9px 0 var(--cobalt), 10px 10px 0 var(--cobalt), 11px 11px 0 var(--cobalt), 12px 12px 0 var(--cobalt), 13px 13px 0 var(--cobalt), 14px 14px 0 var(--cobalt), 15px 15px 0 var(--cobalt), 16px 16px 0 var(--cobalt), 18px 18px 0 rgba(0,0,0,.25); }
 .hero-art__label { left: 16px; bottom: 15px; color: var(--peach); }
 .hero-art__cross { top: 12px; right: 16px; font-size: 1rem; }
 .experience-list { display: grid; gap: 18px; border: 0; }
@@ -375,6 +371,7 @@ button { color: inherit; }
 @media (max-width: 680px) {
   .hero__aside { max-width: none; }
   .hero-art { width: min(100%, 220px); }
+  .hero-art__monogram span { font-size: clamp(5.8rem, 24vw, 10rem); }
   .experience-card__summary { grid-template-columns: 1fr 38px; gap: 16px; padding: 22px; }
   .experience-entry__index { grid-column: 1 / -1; }
   .experience-entry__index span { display: inline; margin-left: 12px; }
